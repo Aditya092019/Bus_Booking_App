@@ -1,3 +1,4 @@
+let bookings = [];
 
 function handleSubmit(event){
     event.preventDefault();
@@ -11,10 +12,11 @@ function handleSubmit(event){
     console.log(userDetails);
 
     
-    axios.post("https://crudcrud.com/api/be36685deadb4f8c94119e51910d2c66/busBooking", userDetails)
-    .then(response => showBusService(response.data))
+    axios.post("https://crudcrud.com/api/cfefe2edf3f34f5ca66a1b8ae609ef06/busBooking", userDetails)
+    .then(response => {
+        bookings.push(response.data);
+        showBusService(response.data)})
     .catch(error=> {
-        // document.body.innerHTML = document.body.innerHTML + "Something went wrong";
         console.log(error);
     })
     
@@ -23,12 +25,13 @@ function handleSubmit(event){
     document.getElementById('phone').value = "";
     document.getElementById('bus').value = "";
     
-    // console.log(userDetails);
+    
 }
 
 window.addEventListener("DOMContentLoaded", ()=>{
-    axios.get("https://crudcrud.com/api/be36685deadb4f8c94119e51910d2c66/busBooking")
+    axios.get("https://crudcrud.com/api/cfefe2edf3f34f5ca66a1b8ae609ef06/busBooking")
     .then(response=>{
+        bookings = response.data;
         for(let i=0; i<response.data.length; i++){
             showBusService(response.data[i]);
         }
@@ -52,7 +55,7 @@ function filterBookings(event) {
     }
 }
     
-    // DISPLAY BOOKINGS
+
 function displayBookings(data) {    
     const ul = document.querySelector("#ul");
     ul.innerHTML = "";
@@ -81,16 +84,16 @@ function showBusService(userDetails){
 
     deleteBtn.addEventListener("click", (event)=>{
         ul.removeChild(event.target.parentElement);
-        axios.delete(`https://crudcrud.com/api/be36685deadb4f8c94119e51910d2c66/busBooking/${userDetails._id}`)
+        axios.delete(`https://crudcrud.com/api/cfefe2edf3f34f5ca66a1b8ae609ef06/busBooking/${userDetails._id}`)
     })
 
     editBtn.addEventListener("click", (event)=> {
         ul.removeChild(event.target.parentElement);
-        axios.delete(`https://crudcrud.com/api/be36685deadb4f8c94119e51910d2c66/busBooking/${userDetails._id}`);
-        document.getElementById('name').value = event.target.name.value;
-        document.getElementById('email').value = event.target.email.value;
-        document.getElementById('phone').value = event.target.phone.value;
-        document.getElementById('bus').value = event.target.bus.value;
+        axios.delete(`https://crudcrud.com/api/cfefe2edf3f34f5ca66a1b8ae609ef06/busBooking/${userDetails._id}`);
+        document.getElementById('name').value = userDetails.name;
+        document.getElementById('email').value = userDetails.email;
+        document.getElementById('phone').value = userDetails.phone;
+        document.getElementById('bus').value = userDetails.bustype;
     })
 }
 
