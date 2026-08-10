@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <div id="booked">
+        <h2 class="booking">Bus Booking</h2>
+        <div class="filter">
+        Filter:<select name="filter">
+            <option value="All">All</option>
+            <option value="Bus 1">Bus 1</option>
+            <option value="Bus 2">Bus 2</option>
+            <option value="Bus 3">Bus 3</option>
+        </select>
+        </div>
+        </div>
+        <form id="form" onsubmit="handleSubmit(event)">
+            Name:<input type="text" name="name" id="name"><br><br>
+            Email:<input type="email" name="email" id="email"><br><br>
+            Phone:<input type="tel" name="phone" id="phone"><br><br>
+            Car Number:   <select name="bus" id="bus">
+                            <option value="Bus 1">Bus 1</option>
+                            <option value="Bus 2">Bus 2</option>
+                            <option value="Bus 3">Bus 3</option>
+                        </select><br><br>
+            <button type="submit">Book</button>
+        </form>
+        <ul id="ul"></ul> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.1/axios.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+.booking{
+    text-align: center;
+    color:darkgoldenrod;
+}
+
+#booked{
+    background-color: aquamarine;
+    padding-bottom: 30px;
+    margin-left: 600px;
+   margin-right: 600px;
+   border: 2px solid violet;
+   border-bottom: none;
+}
+
+.filter{
+    margin-left: 500px;
+    color:blue;
+}
+
+#form{
+   text-align: center;
+   padding-top: 20px;
+   padding-bottom: 40px;
+   background-color: bisque;
+   color:crimson;
+   border:2px solid violet;
+   border-top: none;
+   margin-left: 600px;
+   margin-right: 600px;
+}
+
+button[type="submit"]{
+    background-color: aquamarine;
+}
+
+#ul{
+    background-color: blueviolet;
+    color:crimson;
+    text-align: center;
+}
